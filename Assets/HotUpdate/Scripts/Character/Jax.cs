@@ -272,6 +272,6 @@ public class Jax : Character
         await UniTask.WaitForSeconds(2f);
         UIManager.Instance.HidePanel<GamePanel>();
         var result = await UIManager.Instance.ShowPanel<ResultPanel>();
-        result.ShowResult(true, levelData.levelName, levelData.levelId);
+        result.ShowResult(true, levelData.levelName);
     }
 }

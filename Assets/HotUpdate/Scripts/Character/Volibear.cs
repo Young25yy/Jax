@@ -249,6 +249,6 @@ public class Volibear : Enemy
         await UniTask.WaitForSeconds(2f);
         UIManager.Instance.HidePanel<GamePanel>();
         var result = await UIManager.Instance.ShowPanel<ResultPanel>();
-        result.ShowResult(false, levelData.levelName, levelData.levelId);
+        result.ShowResult(false, levelData.levelName);
     }
 }

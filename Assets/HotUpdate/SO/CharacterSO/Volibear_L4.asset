@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34b437cfae16acc42ba12bcca8b30207, type: 3}
   m_Name: Volibear_L4
   m_EditorClassIdentifier: 
-  name: "\u6C83\u5229\u8D1D\u5C14"
+  name: "\u745F\u63D0"
   speed: 3.6
   attack: 31
   defense: 20
