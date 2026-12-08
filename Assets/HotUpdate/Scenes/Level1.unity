@@ -573,6 +573,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Jax
       objectReference: {fileID: 0}
+    - target: {fileID: 7540411391202789314, guid: 5896014e0cca292429f2418bff5721fe,
+        type: 3}
+      propertyPath: distance
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540411391202789314, guid: 5896014e0cca292429f2418bff5721fe,
+        type: 3}
+      propertyPath: maxDistance
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540411391202789314, guid: 5896014e0cca292429f2418bff5721fe,
+        type: 3}
+      propertyPath: minDistance
+      value: 2.2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

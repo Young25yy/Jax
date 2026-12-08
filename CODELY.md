@@ -5,6 +5,7 @@
 ### User
 
 ### Feedback
+- [2026-12-08 12:16:14] Jax 工程优化偏好的边界：输入系统明确保持旧版 Input（KeyCode 硬编码），不要迁移 Input System；对象池、资源地址字符串常量收敛这类收益低的重构不必做，优先修玩家能感知的问题（音效、数值、关卡可玩性）。
 
 ### Project
 - [2026-12-08 09:55:32] Jax 工程本地运行方式：Assets/Native/Scenes/HotUpdate.unity 的 Load 组件为 HostPlayMode，指向 http://127.0.0.1:8484/Jax/PC，必须以 8484 端口静态托管 Assets/StreamingAssets/yoo/DefaultPackage 的内容到 URL 路径 /Jax/PC（如 python -m http.server 8484 并以 .codely-cli/httpserver 为根），否则启动卡在“校验失败”；内置包版本 2026-09-28-881 与远端一致时会直接跳过下载。

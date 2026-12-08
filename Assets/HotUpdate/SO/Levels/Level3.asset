@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Level3
   m_EditorClassIdentifier: 
   levelId: 3
-  levelName: "\u5FB7\u83B1\u5384\u65AF"
-  levelSprite: {fileID: 21300000, guid: 3ef2a5b26dc5c764a8a2f4d09e000806, type: 3}
+  levelName: "\u6C83\u5229\u8D1D\u5C14 \u2162"
+  levelSprite: {fileID: 21300000, guid: d2beba0594ba54847a3b4d7e63f08b88, type: 3}
