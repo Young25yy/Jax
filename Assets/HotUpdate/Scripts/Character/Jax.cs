@@ -96,14 +96,7 @@ public class Jax : Character
     protected override void CastSkills()
     {
         base.CastSkills();
-        nowQCD += Time.deltaTime;
-        nowECD += Time.deltaTime;
-        nowRCD += Time.deltaTime;
-        nowTCD += Time.deltaTime;
-        if (nowQCD >= data.QCD) nowQCD = data.QCD;
-        if (nowECD >= data.ECD) nowECD = data.ECD;
-        if (nowRCD >= data.RCD) nowRCD = data.RCD;
-        if (nowTCD >= data.TCD) nowTCD = data.TCD;
+        // CD 推进统一在 Character.TickSkillCooldowns 里
         if (canCast && Input.GetKeyDown(KeyCode.Q) && nowQCD >= data.QCD)
         {
             CastQ();
@@ -268,10 +261,7 @@ public class Jax : Character
             GameDataManager.Instance.SavePlayerDatas();
         }
 
-        // 先把胜利动作放完，再弹结算面板
-        await UniTask.WaitForSeconds(2f);
-        UIManager.Instance.HidePanel<GamePanel>();
-        var result = await UIManager.Instance.ShowPanel<ResultPanel>();
-        result.ShowResult(true, levelData.levelName);
+        // 结算流程（动作播完 → 冻结 → 弹面板）统一交给 BattleFlow
+        await BattleFlow.ShowResultAsync(true, levelData.levelName);
     }
 }

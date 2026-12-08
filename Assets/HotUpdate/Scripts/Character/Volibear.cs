@@ -29,14 +29,7 @@ public class Volibear : Enemy
     protected override void CastSkills()
     {
         base.CastSkills();
-        nowQCD += Time.deltaTime;
-        nowECD += Time.deltaTime;
-        nowRCD += Time.deltaTime;
-        nowTCD += Time.deltaTime;
-        if (nowQCD >= data.QCD) nowQCD = data.QCD;
-        if (nowECD >= data.ECD) nowECD = data.ECD;
-        if (nowRCD >= data.RCD) nowRCD = data.RCD;
-        if (nowTCD >= data.TCD) nowTCD = data.TCD;
+        // CD 推进统一在 Character.TickSkillCooldowns 里
         if (canCast && nowTCD >= data.TCD && nowHP/data.maxHP < 0.25f)
         {
             CastT();
@@ -245,10 +238,7 @@ public class Volibear : Enemy
         animator.SetBool("isWin", true);
 
         var levelData = GameDataManager.Instance.nowLevelData;
-        // 先把嘲讽动作放完，再弹结算面板
-        await UniTask.WaitForSeconds(2f);
-        UIManager.Instance.HidePanel<GamePanel>();
-        var result = await UIManager.Instance.ShowPanel<ResultPanel>();
-        result.ShowResult(false, levelData.levelName);
+        // 结算流程（动作播完 → 冻结 → 弹面板）统一交给 BattleFlow
+        await BattleFlow.ShowResultAsync(false, levelData.levelName);
     }
 }

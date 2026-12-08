@@ -65,9 +65,22 @@ public class Character : MonoBehaviour
     {
         if (isDead || isWin) return;
         Move();
+        TickSkillCooldowns();
         CastSkills();
         Attack();
     }
+
+    /// <summary>
+    /// 统一推进四个技能 CD（Jax / Volibear 原先各写了一遍）。
+    /// </summary>
+    protected void TickSkillCooldowns()
+    {
+        nowQCD = Mathf.Min(nowQCD + Time.deltaTime, data.QCD);
+        nowECD = Mathf.Min(nowECD + Time.deltaTime, data.ECD);
+        nowRCD = Mathf.Min(nowRCD + Time.deltaTime, data.RCD);
+        nowTCD = Mathf.Min(nowTCD + Time.deltaTime, data.TCD);
+    }
+
     protected virtual void Attack()
     {
         

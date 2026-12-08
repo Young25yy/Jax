@@ -1,12 +1,11 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using YooAsset;
 
 /// <summary>
 /// 战斗结算面板：胜利 / 失败提示。
 /// 复用 TipPanel 的视觉风格（半透明遮罩 + 边框图 + 45 号白字 + 棕色按钮），
-/// 战斗中冻结时间，只提供一个「返回主菜单」按钮。
+/// 战斗中冻结时间，只提供一个「返回主菜单」按钮（跳转流程在 BattleFlow 里）。
 /// </summary>
 public class ResultPanel : BasePanel
 {
@@ -16,25 +15,7 @@ public class ResultPanel : BasePanel
 
     void Start()
     {
-        backBtn.onClick.AddListener(async () =>
-        {
-            // 时间已被冻结，先恢复时间倍率再播放音效
-            Time.timeScale = 1f;
-            await AudioManager.Instance.PlaySound("Click1");
-            UIManager.Instance.HidePanel<ResultPanel>();
-            UIManager.Instance.HidePanel<GamePanel>();
-
-            var package = YooAssets.GetPackage("DefaultPackage");
-            var handle = package.LoadSceneAsync("Scenes_Start");
-            handle.Completed += async (handle) =>
-            {
-                handle.Release();
-                await UIManager.Instance.SetCanvas();
-                await UIManager.Instance.ShowPanel<StartPanel>();
-                await AudioManager.Instance.PlayMusic("BackMusic_Start");
-                Cursor.lockState = CursorLockMode.None;
-            };
-        });
+        backBtn.onClick.AddListener(async () => await BattleFlow.ReturnToMainMenuAsync());
     }
 
     /// <summary>
