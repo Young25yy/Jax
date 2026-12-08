@@ -35,13 +35,11 @@ public class LevelItem : MonoBehaviour
     {
         nameText.text = levelData.levelName;
         backImage.sprite = levelData.levelSprite;
-        if(GameDataManager.Instance.nowPlayerData.passedLevelsId.Contains(levelData.levelId))
-        {
-            passedImage.gameObject.SetActive(true);
-        }
-        else
-        {
-            passedImage.gameObject.SetActive(false);
-        }
+
+        var playerData = GameDataManager.Instance.nowPlayerData;
+        bool passed = playerData != null
+            && playerData.passedLevelsId != null
+            && playerData.passedLevelsId.Contains(levelData.levelId);
+        passedImage.gameObject.SetActive(passed);
     }
 }

@@ -27,7 +27,15 @@ public class UIManager
             UICamera = canvas.worldCamera;
             GameObject.DontDestroyOnLoad(canvas.gameObject);
         }
-        Camera.main.GetUniversalAdditionalCameraData().cameraStack.Add(UICamera);
+        if (Camera.main == null)
+        {
+            Debug.LogError("[UIManager] 当前场景没有 MainCamera，跳过 UI 相机叠栈");
+            return;
+        }
+
+        var cameraData = Camera.main.GetUniversalAdditionalCameraData();
+        if (UICamera != null && cameraData.cameraStack.Contains(UICamera) == false)
+            cameraData.cameraStack.Add(UICamera);
     }
 
     public async UniTask<T> ShowPanel<T>() where T : BasePanel

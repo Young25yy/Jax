@@ -1,10 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.XR;
 using YooAsset;
+
 public class AudioManager
 {
     private static AudioManager instance = new AudioManager();
@@ -13,6 +11,13 @@ public class AudioManager
     public AudioSource musicAudioSource;
     public AudioSource soundAudioSource;
     public GameObject audioRoot;
+
+    // 保留已加载资源的句柄：一旦 Release，clipDic 里的 AudioClip 会变成“Unity 空对象”，
+    // 之后 PlayOneShot 就会拿到 null 而静音。
+    private readonly Dictionary<string, AssetHandle> clipHandles = new Dictionary<string, AssetHandle>();
+    // 同一音效并发请求时复用同一个加载任务，避免重复加载。
+    private readonly Dictionary<string, UniTask<AudioClip>> loadingTasks = new Dictionary<string, UniTask<AudioClip>>();
+
     public void SetAudioRoot()
     {
         if (audioRoot == null)
@@ -31,21 +36,63 @@ public class AudioManager
         musicAudioSource.volume = GameDataManager.Instance.settingData.musicVolume;
         musicAudioSource.mute = !GameDataManager.Instance.settingData.isMusicOn;
     }
+
+    /// <summary>
+    /// 加载并缓存音频资源（缓存命中直接返回，加载中的同名请求会复用同一个任务）。
+    /// </summary>
+    private UniTask<AudioClip> LoadClipAsync(string clipName)
+    {
+        if (clipDic.TryGetValue(clipName, out var cached) && cached != null)
+            return UniTask.FromResult(cached);
+
+        if (loadingTasks.TryGetValue(clipName, out var loading) && loading.Status == UniTaskStatus.Pending)
+            return loading;
+
+        var task = LoadClipInternalAsync(clipName);
+        loadingTasks[clipName] = task;
+        return AwaitAndCleanup(clipName, task);
+    }
+
+    private async UniTask<AudioClip> AwaitAndCleanup(string clipName, UniTask<AudioClip> task)
+    {
+        try
+        {
+            return await task;
+        }
+        finally
+        {
+            loadingTasks.Remove(clipName);
+        }
+    }
+
+    private async UniTask<AudioClip> LoadClipInternalAsync(string clipName)
+    {
+        var package = YooAssets.GetPackage("DefaultPackage");
+        var handle = package.LoadAssetAsync<AudioClip>("Audio_" + clipName);
+        await handle;
+
+        var clip = handle.AssetObject as AudioClip;
+        if (clip == null)
+        {
+            Debug.LogError($"[Audio] 加载音频失败：'{clipName}'，status={handle.Status}，error={handle.Error}");
+            handle.Release();
+            return null;
+        }
+
+        if (clipHandles.TryGetValue(clipName, out var oldHandle) && oldHandle != null)
+            oldHandle.Release();
+
+        clipHandles[clipName] = handle;
+        clipDic[clipName] = clip;
+        return clip;
+    }
+
     async public UniTask PlayMusic(string clipName)
     {
-        if (clipDic.ContainsKey(clipName))
-        {
-            musicAudioSource.clip = clipDic[clipName];
-        }
-        else
-        {
-            var package = YooAssets.GetPackage("DefaultPackage");
-            var handle = package.LoadAssetAsync<AudioClip>("Audio_" + clipName);
-            await handle;
-            musicAudioSource.clip = handle.AssetObject as AudioClip;
-            clipDic.Add(clipName, musicAudioSource.clip);
-            handle.Release();
-        }
+        var clip = await LoadClipAsync(clipName);
+        if (clip == null) return;
+
+        musicAudioSource.clip = clip;
         musicAudioSource.volume = GameDataManager.Instance.settingData.musicVolume;
         musicAudioSource.mute = !GameDataManager.Instance.settingData.isMusicOn;
         musicAudioSource.time = 0f;
@@ -53,6 +100,8 @@ public class AudioManager
     }
     async public UniTask PlayMusic(AudioClip clip)
     {
+        if (clip == null) return;
+
         musicAudioSource.clip = clip;
         musicAudioSource.volume = GameDataManager.Instance.settingData.musicVolume;
         musicAudioSource.mute = !GameDataManager.Instance.settingData.isMusicOn;
@@ -61,49 +110,29 @@ public class AudioManager
     }
     async public UniTask PlaySound(string clipName)
     {
-        AudioClip clip;
-        if (clipDic.ContainsKey(clipName))
-        {
-            clip = clipDic[clipName];
-        }
-        else
-        {
-            var package = YooAssets.GetPackage("DefaultPackage");
-            var handle = package.LoadAssetAsync<AudioClip>("Audio_" + clipName);
-            await handle;
-            clip = handle.AssetObject as AudioClip;
-            clipDic.Add(clipName, clip);
-            handle.Release();
-        }
+        var clip = await LoadClipAsync(clipName);
+        if (clip == null) return;
+
         soundAudioSource.volume = GameDataManager.Instance.settingData.soundVolume;
         soundAudioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;
         soundAudioSource.PlayOneShot(clip);
     }
     async public UniTask PlaySound(AudioClip clip)
     {
+        if (clip == null) return;
+
         soundAudioSource.volume = GameDataManager.Instance.settingData.soundVolume;
         soundAudioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;
         soundAudioSource.PlayOneShot(clip);
     }
     async public UniTask PlaySoundAt(string clipName, GameObject obj)
     {
+        var clip = await LoadClipAsync(clipName);
+        if (clip == null) return;
+
         AudioSource audioSource = obj.GetComponent<AudioSource>();
-        if(audioSource == null) audioSource = obj.AddComponent<AudioSource>();
+        if (audioSource == null) audioSource = obj.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
-        AudioClip clip;
-        if (clipDic.ContainsKey(clipName))
-        {
-            clip = clipDic[clipName];
-        }
-        else
-        {
-            var package = YooAssets.GetPackage("DefaultPackage");
-            var handle = package.LoadAssetAsync<AudioClip>("Audio_" + clipName);
-            await handle;
-            clip = handle.AssetObject as AudioClip;
-            clipDic.Add(clipName, clip);
-            handle.Release();
-        }
         audioSource.volume = GameDataManager.Instance.settingData.soundVolume;
         audioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;
         audioSource.spatialBlend = 1;
@@ -111,8 +140,10 @@ public class AudioManager
     }
     async public UniTask PlaySoundAt(AudioClip clip, GameObject obj)
     {
+        if (clip == null) return;
+
         AudioSource audioSource = obj.GetComponent<AudioSource>();
-        if(audioSource == null) audioSource = obj.AddComponent<AudioSource>();
+        if (audioSource == null) audioSource = obj.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         audioSource.volume = GameDataManager.Instance.settingData.soundVolume;
         audioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;

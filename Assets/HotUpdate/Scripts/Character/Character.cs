@@ -68,7 +68,10 @@ public class Character : MonoBehaviour
     public virtual void Hurt(float damage)
     {
         if(nowHP <= 0) return;
-        float realDamage = damage - nowDefense;
+        // 百分比减伤：防御按 100 为基准折算，避免低系数技能被固定减伤吃光
+        // （防御 10 时减免 9.1%，防御 100 时减免 50%）
+        float mitigation = nowDefense / (100f + Mathf.Max(0f, nowDefense));
+        float realDamage = damage * (1f - mitigation);
         if (realDamage < 0) realDamage = 0;
         nowHP -= realDamage;
         if(nowHP <= 0)

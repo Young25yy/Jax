@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using YooAsset;
@@ -12,12 +10,10 @@ public class InnerSettingPanel : BasePanel
     public Toggle soundTog;
     public Slider musicSlider;
     public Slider soundSlider;
+
     async public void Start()
     {
-        musicTog.isOn = GameDataManager.Instance.settingData.isMusicOn;
-        soundTog.isOn = GameDataManager.Instance.settingData.isSoundOn;
-        musicSlider.value = GameDataManager.Instance.settingData.musicVolume;
-        soundSlider.value = GameDataManager.Instance.settingData.soundVolume;
+        SyncFromData();
         continueBtn.onClick.AddListener(async () =>
         {
             await AudioManager.Instance.PlaySound("Click1");
@@ -65,6 +61,9 @@ public class InnerSettingPanel : BasePanel
     public override void Show()
     {
         base.Show();
+        // 面板复用时按当前数据刷新（不回写、不触发 Click 音效）
+        if (GameDataManager.Instance.settingData != null)
+            SyncFromData();
         Time.timeScale = 0.1f;
         Cursor.lockState = CursorLockMode.None;
     }
@@ -73,5 +72,14 @@ public class InnerSettingPanel : BasePanel
         base.Hide();
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void SyncFromData()
+    {
+        var data = GameDataManager.Instance.settingData;
+        musicTog.SetIsOnWithoutNotify(data.isMusicOn);
+        soundTog.SetIsOnWithoutNotify(data.isSoundOn);
+        musicSlider.SetValueWithoutNotify(data.musicVolume);
+        soundSlider.SetValueWithoutNotify(data.soundVolume);
     }
 }
