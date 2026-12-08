@@ -8,7 +8,6 @@ public enum EventType
     EnemyHPChange,
     PlayerDead,
     EnemyDead,
-    SkillCDChange,
 }
 
 /// <summary>

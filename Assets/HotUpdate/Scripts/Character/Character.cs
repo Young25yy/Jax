@@ -81,6 +81,18 @@ public class Character : MonoBehaviour
         nowTCD = Mathf.Min(nowTCD + Time.deltaTime, data.TCD);
     }
 
+    // ---- 技能冷却比例（1 = 已就绪），给 HUD 直接读取，角色不再主动推 UI 数据 ----
+    public float QCooldownPercent => Percent(nowQCD, data.QCD);
+    public float ECooldownPercent => Percent(nowECD, data.ECD);
+    public float RCooldownPercent => Percent(nowRCD, data.RCD);
+    public float TCooldownPercent => Percent(nowTCD, data.TCD);
+
+    private static float Percent(float current, float max)
+    {
+        if (max <= 0f) return 1f;
+        return Mathf.Clamp01(current / max);
+    }
+
     protected virtual void Attack()
     {
         
