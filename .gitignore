@@ -161,3 +161,9 @@ crashlytics-build.properties
 *.ttf.meta
 *.otf
 *.otf.meta
+
+# ---------- Codely 工具本地目录（扩展包/索引/临时静态服务器，非工程内容） ----------
+/.codely-cli/
+
+# ---------- 运行验证时生成的截图与录像 ----------
+/screenshots/
