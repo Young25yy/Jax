@@ -260,22 +260,18 @@ public class Jax : Character
     {
         isWin = true;
         animator.SetBool("isWin", true);
-        if (!GameDataManager.Instance.nowPlayerData.passedLevelsId.Contains(GameDataManager.Instance.nowLevelData.levelId))
+
+        var levelData = GameDataManager.Instance.nowLevelData;
+        if (!GameDataManager.Instance.nowPlayerData.passedLevelsId.Contains(levelData.levelId))
         {
-            GameDataManager.Instance.nowPlayerData.passedLevelsId.Add(GameDataManager.Instance.nowLevelData.levelId);
+            GameDataManager.Instance.nowPlayerData.passedLevelsId.Add(levelData.levelId);
             GameDataManager.Instance.SavePlayerDatas();
         }
-        await UniTask.WaitForSeconds(7.5f);
+
+        // 先把胜利动作放完，再弹结算面板
+        await UniTask.WaitForSeconds(2f);
         UIManager.Instance.HidePanel<GamePanel>();
-        var package = YooAssets.GetPackage("DefaultPackage");
-        var handle = package.LoadSceneAsync("Scenes_Start");
-        handle.Completed += async (handle) =>
-        {
-            handle.Release();
-            await UIManager.Instance.SetCanvas();
-            await UIManager.Instance.ShowPanel<StartPanel>();
-            await AudioManager.Instance.PlayMusic("BackMusic_Start");
-            Cursor.lockState = CursorLockMode.None;
-        };
+        var result = await UIManager.Instance.ShowPanel<ResultPanel>();
+        result.ShowResult(true, levelData.levelName, levelData.levelId);
     }
 }

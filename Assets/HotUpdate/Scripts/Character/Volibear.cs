@@ -243,17 +243,12 @@ public class Volibear : Enemy
     {
         isWin = true;
         animator.SetBool("isWin", true);
-        await UniTask.WaitForSeconds(7.5f);
+
+        var levelData = GameDataManager.Instance.nowLevelData;
+        // 先把嘲讽动作放完，再弹结算面板
+        await UniTask.WaitForSeconds(2f);
         UIManager.Instance.HidePanel<GamePanel>();
-        var package = YooAssets.GetPackage("DefaultPackage");
-        var handle = package.LoadSceneAsync("Scenes_Start");
-        handle.Completed += async (handle) =>
-        {
-            handle.Release();
-            await UIManager.Instance.SetCanvas();
-            await UIManager.Instance.ShowPanel<StartPanel>();
-            await AudioManager.Instance.PlayMusic("BackMusic_Start");
-            Cursor.lockState = CursorLockMode.None;
-        };
+        var result = await UIManager.Instance.ShowPanel<ResultPanel>();
+        result.ShowResult(false, levelData.levelName, levelData.levelId);
     }
 }

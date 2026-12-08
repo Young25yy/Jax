@@ -8,7 +8,8 @@
 - [2026-12-08 12:16:14] Jax 工程优化偏好的边界：输入系统明确保持旧版 Input（KeyCode 硬编码），不要迁移 Input System；对象池、资源地址字符串常量收敛这类收益低的重构不必做，优先修玩家能感知的问题（音效、数值、关卡可玩性）。
 
 ### Project
-- [2026-12-08 09:55:32] Jax 工程本地运行方式：Assets/Native/Scenes/HotUpdate.unity 的 Load 组件为 HostPlayMode，指向 http://127.0.0.1:8484/Jax/PC，必须以 8484 端口静态托管 Assets/StreamingAssets/yoo/DefaultPackage 的内容到 URL 路径 /Jax/PC（如 python -m http.server 8484 并以 .codely-cli/httpserver 为根），否则启动卡在“校验失败”；内置包版本 2026-09-28-881 与远端一致时会直接跳过下载。
+- [2026-12-08 12:55:22] Jax 工程本地热更服务器用的是 nginx：D:\nginx-1.31.3\nginx-1.31.3（listen 8484, root html），站点目录 D:\nginx-1.31.3\nginx-1.31.3\html\Jax\PC 必须与 Assets/StreamingAssets/yoo/DefaultPackage 内容一致；Load 组件为 HostPlayMode 指向 http://127.0.0.1:8484/Jax/PC，版本号不一致会触发下载弹窗，一致则直进。
+
 - [2026-12-08 09:55:38] Jax 工程 .gitignore 排除了几乎全部资源目录（HotUpdate/Audio、Prefabs、Scenes、Models、Textures、Native/* 等，连同 .meta），仓库只含代码与配置；因此新克隆后缺资源，角色/关卡/SO 与 bundle 需另行获取，代码走查时不要依赖资源文件被 git 跟踪。
 
 ### Reference
