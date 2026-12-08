@@ -13,7 +13,7 @@ public class LoginPanel : BasePanel
     public Button registerBtn;
     public Toggle rmbAccountTog;
     public Toggle rmbPasswordTog;
-    async void Start()
+    void Start()
     {
         accountInput.text = GameDataManager.Instance.loginData.lastAccount;
         passwordInput.text = GameDataManager.Instance.loginData.lastPassword;

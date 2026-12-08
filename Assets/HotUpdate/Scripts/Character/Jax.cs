@@ -210,7 +210,7 @@ public class Jax : Character
         } 
         
     }
-    public async void RDamage()
+    public void RDamage()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.up,
                                2f, 1 << LayerMask.NameToLayer("Enemy"));
@@ -234,7 +234,7 @@ public class Jax : Character
         nowAttackSpeed = data.attackSpeed;
         attackTypeCount = 2;
     }
-    public async void TDamage()
+    public void TDamage()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.up,
                                2f, 1 << LayerMask.NameToLayer("Enemy"));

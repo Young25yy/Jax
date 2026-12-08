@@ -9,7 +9,7 @@ public class SettingPanel : BasePanel
     public Slider musicSlider;
     public Slider soundSlider;
 
-    async public void Start()
+    public void Start()
     {
         SyncFromData();
         backBtn.onClick.AddListener(async () =>

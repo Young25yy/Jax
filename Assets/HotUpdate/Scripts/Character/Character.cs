@@ -35,6 +35,13 @@ public class Character : MonoBehaviour
     protected virtual void Start()
     {
         
+        if (data == null)
+        {
+            Debug.LogError($"[Character] '{name}' 未配置 CharacterData，已禁用该角色避免空引用");
+            enabled = false;
+            return;
+        }
+
         nowAttack = data.attack;
         nowDefense = data.defense;
         nowHP = data.maxHP;

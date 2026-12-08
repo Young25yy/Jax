@@ -11,7 +11,7 @@ public class InnerSettingPanel : BasePanel
     public Slider musicSlider;
     public Slider soundSlider;
 
-    async public void Start()
+    public void Start()
     {
         SyncFromData();
         continueBtn.onClick.AddListener(async () =>

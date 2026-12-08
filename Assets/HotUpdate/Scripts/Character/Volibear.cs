@@ -115,7 +115,7 @@ public class Volibear : Enemy
         BanAttack();
         await AudioManager.Instance.PlaySound("Volibear_R");
     }
-    public async void RDamage()
+    public void RDamage()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.up,
                                10f, 1 << LayerMask.NameToLayer("Player"));
@@ -155,7 +155,7 @@ public class Volibear : Enemy
         }
         transform.localScale = target;
     }
-    public async void TDamage()
+    public void TDamage()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.up,
                                10f, 1 << LayerMask.NameToLayer("Player"));
@@ -167,14 +167,20 @@ public class Volibear : Enemy
     protected override void Move()
     {
         base.Move();
+        if (target == null) return;
+
         Vector3 dir = target.position - transform.position;
         dir.y = 0;
         distance = dir.magnitude;
         if (!canMove) return;
-        transform.rotation = Quaternion.Slerp(
-            transform.rotation,
-            Quaternion.LookRotation(dir),
-            rotateSpeed * Time.deltaTime);
+        // 与玩家重合时 dir 为零向量，LookRotation 会报警告
+        if (dir.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                Quaternion.LookRotation(dir),
+                rotateSpeed * Time.deltaTime);
+        }
         float targetSpeed = 0;
         if (distance > attackDistance)
         {

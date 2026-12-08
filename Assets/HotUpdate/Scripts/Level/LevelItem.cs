@@ -12,7 +12,7 @@ public class LevelItem : MonoBehaviour
     public TMP_Text nameText;
     public Image backImage;
     public Image passedImage;
-    async void Start()
+    void Start()
     {
         enterBtn.onClick.AddListener(async () =>
         {

@@ -9,7 +9,7 @@ public class StartPanel : BasePanel
     public Button settingBtn;
     public Button quitBtn;
     // public GameObject model;
-    async void Start()
+    void Start()
     {
         startBtn.onClick.AddListener(async () =>
         {
