@@ -29,6 +29,13 @@ public class CharacterView : MonoBehaviour
 
     void Start()
     {
+        if (Camera.main == null)
+        {
+            Debug.LogError("[CharacterView] 场景缺少 MainCamera，相机跟随已禁用");
+            enabled = false;
+            return;
+        }
+
         viewCameraTrans = Camera.main.transform;
         yaw = viewTarget.eulerAngles.y;
         currentDistance = distance;

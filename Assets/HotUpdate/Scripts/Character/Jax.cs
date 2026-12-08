@@ -21,14 +21,18 @@ public partial class Jax : Character
     protected override void Start()
     {
         base.Start();
-        viewCameraTrans = Camera.main.transform;
+        if (Camera.main != null)
+            viewCameraTrans = Camera.main.transform;
+        else
+            Debug.LogError("[Jax] 场景缺少 MainCamera，移动方向将以世界坐标计算");
+
         EventCenter.Instance.TriggerEvent<float>(EventType.PlayerHPChange, nowHP / data.maxHP);
     }
 
     protected override void Move()
     {
         base.Move();
-        if (canMove == false) return;
+        if (canMove == false || viewCameraTrans == null) return;
 
         Vector3 camForward = viewCameraTrans.forward;
         camForward.y = 0f;
