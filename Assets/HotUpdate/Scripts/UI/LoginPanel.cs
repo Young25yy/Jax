@@ -71,9 +71,15 @@ public class LoginPanel : BasePanel
             {
                 (await UIManager.Instance.ShowPanel<TipPanel>()).SetInfo("请输入密码");
             }
-            else if(passwordInput.text == playerData.password)
+            else if(PasswordUtil.Verify(passwordInput.text, playerData.password))
             {
                 print("成功");
+                // 旧存档是明文密码，登录成功后就地升级为摘要
+                if (PasswordUtil.IsHashed(playerData.password) == false)
+                {
+                    playerData.password = PasswordUtil.Hash(passwordInput.text);
+                    GameDataManager.Instance.SavePlayerDatas();
+                }
                 GameDataManager.Instance.nowPlayerData = playerData;
                 GameDataManager.Instance.loginData.lastAccount = accountInput.text;
                 GameDataManager.Instance.loginData.lastPassword = passwordInput.text;

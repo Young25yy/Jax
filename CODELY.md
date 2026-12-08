@@ -11,4 +11,4 @@
 - [2026-12-08 09:55:38] Jax 工程 .gitignore 排除了几乎全部资源目录（HotUpdate/Audio、Prefabs、Scenes、Models、Textures、Native/* 等，连同 .meta），仓库只含代码与配置；因此新克隆后缺资源，角色/关卡/SO 与 bundle 需另行获取，代码走查时不要依赖资源文件被 git 跟踪。
 
 ### Reference
-
+- [2026-12-08 11:49:51] Jax 工程热更打包与本地运行的完整步骤已整理在 Docs/热更打包与运行.md（CompileDll → 复制 .dll.bytes → YooAsset SBP 打包 → 8484 静态服务器），含已踩过的坑表（音效 Release、VolibearAC 缺 attackSpeed、存档写 StreamingAssets、runInBackground 导致编辑器失焦暂停、controller 在 bundle 内需重打包）。

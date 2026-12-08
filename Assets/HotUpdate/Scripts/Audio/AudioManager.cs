@@ -98,15 +98,16 @@ public class AudioManager
         musicAudioSource.time = 0f;
         musicAudioSource.Play();
     }
-    async public UniTask PlayMusic(AudioClip clip)
+    public UniTask PlayMusic(AudioClip clip)
     {
-        if (clip == null) return;
+        if (clip == null) return UniTask.CompletedTask;
 
         musicAudioSource.clip = clip;
         musicAudioSource.volume = GameDataManager.Instance.settingData.musicVolume;
         musicAudioSource.mute = !GameDataManager.Instance.settingData.isMusicOn;
         musicAudioSource.time = 0f;
         musicAudioSource.Play();
+        return UniTask.CompletedTask;
     }
     async public UniTask PlaySound(string clipName)
     {
@@ -117,13 +118,14 @@ public class AudioManager
         soundAudioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;
         soundAudioSource.PlayOneShot(clip);
     }
-    async public UniTask PlaySound(AudioClip clip)
+    public UniTask PlaySound(AudioClip clip)
     {
-        if (clip == null) return;
+        if (clip == null) return UniTask.CompletedTask;
 
         soundAudioSource.volume = GameDataManager.Instance.settingData.soundVolume;
         soundAudioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;
         soundAudioSource.PlayOneShot(clip);
+        return UniTask.CompletedTask;
     }
     async public UniTask PlaySoundAt(string clipName, GameObject obj)
     {
@@ -138,9 +140,9 @@ public class AudioManager
         audioSource.spatialBlend = 1;
         audioSource.PlayOneShot(clip);
     }
-    async public UniTask PlaySoundAt(AudioClip clip, GameObject obj)
+    public UniTask PlaySoundAt(AudioClip clip, GameObject obj)
     {
-        if (clip == null) return;
+        if (clip == null) return UniTask.CompletedTask;
 
         AudioSource audioSource = obj.GetComponent<AudioSource>();
         if (audioSource == null) audioSource = obj.AddComponent<AudioSource>();
@@ -149,5 +151,6 @@ public class AudioManager
         audioSource.mute = !GameDataManager.Instance.settingData.isSoundOn;
         audioSource.spatialBlend = 1;
         audioSource.PlayOneShot(clip);
+        return UniTask.CompletedTask;
     }
 }

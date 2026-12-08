@@ -52,7 +52,7 @@ public class RegisterPanel : BasePanel
             }
             else
             {
-                GameDataManager.Instance.playerDatas.Add(new PlayerData(accountInput.text, passwordInput.text, nameInput.text));
+                GameDataManager.Instance.playerDatas.Add(new PlayerData(accountInput.text, PasswordUtil.Hash(passwordInput.text), nameInput.text));
                 GameDataManager.Instance.SavePlayerDatas();
                 await UIManager.Instance.ShowPanel<LoginPanel>();
                 UIManager.Instance.HidePanel<RegisterPanel>();
