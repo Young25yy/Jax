@@ -75,21 +75,17 @@ crashlytics-build.properties
 /Assets/TextMesh Pro
 /Assets/TextMesh Pro.meta
 
-# ---------- 项目内资源目录（连同其 .meta 一并排除） ----------
-/Assets/HotUpdate/Audio
-/Assets/HotUpdate/Audio.meta
+# ---------- 项目内资源目录 ----------
+# 策略：会变的文本资产（*.unity / *.prefab / *.controller / *.mat / SO / 地形布局）
+# 全部纳入版本控制以便回滚；只排除体积大且基本不变的二进制资源与生成物。
+
+# 生成物（HybridCLR + YooAsset 管线产出，不入库）
 /Assets/HotUpdate/DLLs
 /Assets/HotUpdate/DLLs.meta
-/Assets/HotUpdate/Materials
-/Assets/HotUpdate/Materials.meta
-/Assets/HotUpdate/Models
-/Assets/HotUpdate/Models.meta
-/Assets/HotUpdate/Prefabs
-/Assets/HotUpdate/Prefabs.meta
-/Assets/HotUpdate/Scenes
-/Assets/HotUpdate/Scenes.meta
-/Assets/HotUpdate/Terrains
-/Assets/HotUpdate/Terrains.meta
+
+# 大体积只读资源
+/Assets/HotUpdate/Audio
+/Assets/HotUpdate/Audio.meta
 /Assets/HotUpdate/Textures
 /Assets/HotUpdate/Textures.meta
 /Assets/HotUpdate/UISpirits
@@ -101,12 +97,6 @@ crashlytics-build.properties
 /Assets/Native/Audio.meta
 /Assets/Native/Fonts
 /Assets/Native/Fonts.meta
-/Assets/Native/Materials
-/Assets/Native/Materials.meta
-/Assets/Native/Prefabs
-/Assets/Native/Prefabs.meta
-/Assets/Native/Scenes
-/Assets/Native/Scenes.meta
 /Assets/Native/Textures
 /Assets/Native/Textures.meta
 /Assets/Native/UISpirits
