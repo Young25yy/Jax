@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using YooAsset;
-
 public class LevelSelectPanel : BasePanel
 {
     public List<LevelData> levelDatas;

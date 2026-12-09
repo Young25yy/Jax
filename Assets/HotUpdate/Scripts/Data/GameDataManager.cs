@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-
 public class GameDataManager
 {
     private static GameDataManager instance = new GameDataManager();

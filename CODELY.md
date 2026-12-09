@@ -14,6 +14,8 @@
 
 - [2026-12-08 09:55:38] Jax 工程 .gitignore 排除了几乎全部资源目录（HotUpdate/Audio、Prefabs、Scenes、Models、Textures、Native/* 等，连同 .meta），仓库只含代码与配置；因此新克隆后缺资源，角色/关卡/SO 与 bundle 需另行获取，代码走查时不要依赖资源文件被 git 跟踪。
 - [2026-12-08 17:09:10] Jax 工程存档路径定在 Assets/StreamingAssets/Configs/*.json（用户明确要求，便于直接改文件），JsonManager 曾改到 persistentDataPath 后已回退；写入仍保留串行 + 临时文件替换 + 失败日志。真机该目录只读，属课程 demo 的取舍。
+- [2026-12-08 20:00:27] Jax 工程结构调整后的职责约定（2026-12-08）：结算与场景跳转统一在 Scripts/Battle/BattleFlow.cs；技能 CD 由 GamePanel 每帧读取 Character 的 QCooldownPercent 等属性（角色不再推 UI 事件，SkillCDData/SkillCDChange 已删除）；技能触发与动画伤害回调放在 Jax.Skills.cs / Volibear.Skills.cs（partial class），主文件只留生命周期/移动/普攻/受伤/结算。
+- [2026-12-08 20:00:48] Jax 工程打 YooAsset 包时必须每次用新的版本号：若 Bundles/StandaloneWindows64/DefaultPackage/<版本> 目录已存在，TaskPrepare 会直接抛 ErrorCode115 打包失败（不是覆盖）。踩过两次，报错信息是 "Package output directory exists"。
 
 ### Reference
 - [2026-12-08 11:49:51] Jax 工程热更打包与本地运行的完整步骤已整理在 Docs/热更打包与运行.md（CompileDll → 复制 .dll.bytes → YooAsset SBP 打包 → 8484 静态服务器），含已踩过的坑表（音效 Release、VolibearAC 缺 attackSpeed、存档写 StreamingAssets、runInBackground 导致编辑器失焦暂停、controller 在 bundle 内需重打包）。

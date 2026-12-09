@@ -4,7 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using YooAsset;
-
 public class LoginPanel : BasePanel
 {
     public TMP_InputField accountInput;
@@ -74,7 +73,6 @@ public class LoginPanel : BasePanel
             else if(PasswordUtil.Verify(passwordInput.text, playerData.password))
             {
                 print("成功");
-                // 旧存档是明文密码，登录成功后就地升级为摘要
                 if (PasswordUtil.IsHashed(playerData.password) == false)
                 {
                     playerData.password = PasswordUtil.Hash(passwordInput.text);

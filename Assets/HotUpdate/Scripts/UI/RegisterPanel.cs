@@ -4,7 +4,6 @@ using System.Security.Permissions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class RegisterPanel : BasePanel
 {
     public TMP_InputField accountInput;

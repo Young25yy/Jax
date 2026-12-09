@@ -4,7 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using YooAsset;
-
 public class LevelItem : MonoBehaviour
 {
     public LevelData levelData;
@@ -35,7 +34,6 @@ public class LevelItem : MonoBehaviour
     {
         nameText.text = levelData.levelName;
         backImage.sprite = levelData.levelSprite;
-
         var playerData = GameDataManager.Instance.nowPlayerData;
         bool passed = playerData != null
             && playerData.passedLevelsId != null

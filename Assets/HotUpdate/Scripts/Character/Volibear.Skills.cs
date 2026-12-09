@@ -1,13 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-
-/// <summary>
-/// Volibear 的四个技能：动画触发（CastX）与 Animation Event 伤害回调（XDamage）。
-/// 拆成 partial 文件只是为了让 Volibear.cs 保持可读，逻辑与原本一致。
-/// </summary>
 public partial class Volibear
 {
-    // ================= Q：攻城重击 =================
     protected override void CastQ()
     {
         base.CastQ();
@@ -17,7 +11,6 @@ public partial class Volibear
         BanCast();
         BanAttack();
     }
-
     public async void QDamage()
     {
         Collider[] colliders = Physics.OverlapBox(transform.position + transform.up + transform.forward * 1.5f,
@@ -28,8 +21,6 @@ public partial class Volibear
         }
         await AudioManager.Instance.PlaySound("Volibear_Q");
     }
-
-    // ================= E：两段斩击（第二段吸血） =================
     protected override void CastE()
     {
         base.CastE();
@@ -39,7 +30,6 @@ public partial class Volibear
         BanCast();
         BanAttack();
     }
-
     public async void EDamage1()
     {
         Collider[] colliders = Physics.OverlapBox(transform.position + transform.up + transform.forward * 1.5f,
@@ -50,7 +40,6 @@ public partial class Volibear
         }
         await AudioManager.Instance.PlaySound("Volibear_E1");
     }
-
     public async void EDamage2()
     {
         Collider[] colliders = Physics.OverlapBox(transform.position + transform.up + transform.forward * 1.5f,
@@ -63,8 +52,6 @@ public partial class Volibear
         }
         await AudioManager.Instance.PlaySound("Volibear_E2");
     }
-
-    // ================= R：范围震击 =================
     protected override async void CastR()
     {
         base.CastR();
@@ -75,7 +62,6 @@ public partial class Volibear
         BanAttack();
         await AudioManager.Instance.PlaySound("Volibear_R");
     }
-
     public void RDamage()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.up,
@@ -85,8 +71,6 @@ public partial class Volibear
             collider.GetComponent<Character>()?.Hurt(nowAttack * 1.5f);
         }
     }
-
-    // ================= T：狂暴（变大 + 攻防翻倍 10 秒） =================
     protected override async void CastT()
     {
         base.CastT();
@@ -96,19 +80,15 @@ public partial class Volibear
         BanCast();
         BanAttack();
         await AudioManager.Instance.PlaySound("Volibear_T");
-
         ScaleTo(Vector3.one * 2f);
         nowAttack = data.attack * 2f;
         nowDefense = data.defense * 2f;
-
         await UniTask.WaitForSeconds(10f);
         if (this == null) return;
-
         nowAttack = data.attack;
         nowDefense = data.defense;
         ScaleTo(Vector3.one);
     }
-
     private async void ScaleTo(Vector3 target)
     {
         Vector3 start = transform.localScale;
@@ -123,7 +103,6 @@ public partial class Volibear
         }
         transform.localScale = target;
     }
-
     public void TDamage()
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position + transform.up,
@@ -133,8 +112,6 @@ public partial class Volibear
             collider.GetComponent<Character>()?.Hurt(nowAttack * 5f);
         }
     }
-
-    // ================= 普攻命中 =================
     public async void AttackDamage()
     {
         Collider[] colliders = Physics.OverlapBox(transform.position + transform.up + transform.forward * 1.5f,

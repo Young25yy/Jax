@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using YooAsset;
-
 public class InnerSettingPanel : BasePanel
 {
     public Button continueBtn;
@@ -10,7 +9,6 @@ public class InnerSettingPanel : BasePanel
     public Toggle soundTog;
     public Slider musicSlider;
     public Slider soundSlider;
-
     public void Start()
     {
         SyncFromData();
@@ -61,7 +59,6 @@ public class InnerSettingPanel : BasePanel
     public override void Show()
     {
         base.Show();
-        // 面板复用时按当前数据刷新（不回写、不触发 Click 音效）
         if (GameDataManager.Instance.settingData != null)
             SyncFromData();
         Time.timeScale = 0.1f;
@@ -73,7 +70,6 @@ public class InnerSettingPanel : BasePanel
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
     }
-
     private void SyncFromData()
     {
         var data = GameDataManager.Instance.settingData;

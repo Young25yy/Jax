@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class Main : MonoBehaviour
 {
     async void Start()
@@ -14,7 +13,6 @@ public class Main : MonoBehaviour
         }
         catch (System.Exception e)
         {
-            // async void 里的异常会被吞掉，这里兜底输出，便于定位启动期问题
             Debug.LogError($"[Main] 启动流程异常：{e}");
         }
     }

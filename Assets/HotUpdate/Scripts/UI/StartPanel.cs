@@ -2,13 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class StartPanel : BasePanel
 {
     public Button startBtn;
     public Button settingBtn;
     public Button quitBtn;
-    // public GameObject model;
     void Start()
     {
         startBtn.onClick.AddListener(async () =>

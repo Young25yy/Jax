@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-
 public class SettingPanel : BasePanel
 {
     public Button backBtn;
@@ -8,7 +7,6 @@ public class SettingPanel : BasePanel
     public Toggle soundTog;
     public Slider musicSlider;
     public Slider soundSlider;
-
     public void Start()
     {
         SyncFromData();
@@ -39,15 +37,12 @@ public class SettingPanel : BasePanel
             GameDataManager.Instance.settingData.soundVolume = value;
         });
     }
-
     public override void Show()
     {
         base.Show();
-        // 面板是复用的，每次打开都要按当前数据刷新（不回写、不触发 Click 音效）
         if (GameDataManager.Instance.settingData != null)
             SyncFromData();
     }
-
     private void SyncFromData()
     {
         var data = GameDataManager.Instance.settingData;
